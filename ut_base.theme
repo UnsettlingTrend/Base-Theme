@@ -193,3 +193,32 @@ function ut_base_preprocess_html(array &$variables): void {
     'preload_font_montserrat_roboto',
   ];
 }
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter() for input templates.
+ *
+ * material_base_mdc's generic input--submit.html.twig wraps the submit input in
+ * an MDC <label>, moving every class — including `js-form-submit` — onto the
+ * label and leaving the input with only `button-submit__input`. Core's file.js
+ * auto-upload looks for `.js-form-submit[data-drupal-selector$="upload-button"]`
+ * on a single element, so with the classes split across label and input it
+ * never fires and a file chosen in the field just sits there.
+ *
+ * material_base_mdc only swaps in a plain <input> template for three hardcoded
+ * element names (field_file, field_image, user_picture). Route the Upload and
+ * Remove buttons of every managed file element (a webform file element, say) to
+ * the plain input template as well.
+ *
+ * Fires for subthemes too, and runs after material_base_mdc's own alter, so the
+ * suggestion added here takes priority.
+ */
+function ut_base_theme_suggestions_input_alter(array &$suggestions, array $variables): void {
+  $element = $variables['element'];
+  if (($element['#type'] ?? '') !== 'submit') {
+    return;
+  }
+  $name = $element['#name'] ?? '';
+  if (str_ends_with($name, '_upload_button') || str_ends_with($name, '_remove_button')) {
+    $suggestions[] = 'input__submit__managed_file';
+  }
+}

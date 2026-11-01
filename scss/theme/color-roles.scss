@@ -1,0 +1,14 @@
+// The theme's colour roles as CSS custom properties, so that modules (the
+// calendar's legend, for one) can use the site's colours and follow them when
+// they change, instead of carrying colours of their own.
+//
+// Set from the variables in theme/variables.scss: a sub-theme only changes
+// those, and imports this file after them.
+:root {
+  --color-primary: #{$color-primary-base};
+  --color-primary-alt: #{$color-primary-alt};
+  --color-secondary: #{$color-secondary-base};
+  --color-secondary-alt: #{$color-secondary-alt};
+  --color-accent: #{$color-accent-base};
+  --color-text: #{$color-text};
+}
