@@ -4,6 +4,12 @@
 //
 // Set from the variables in theme/variables.scss: a sub-theme only changes
 // those, and imports this file after them.
+//
+// The dark role is for things that want a dark colour of the site's (the
+// calendar's header row): by default the site name's colour. A theme that
+// wants another sets $color-dark in its own variables.
+$color-dark: $color-header-sitename !default;
+
 :root {
   --color-primary: #{$color-primary-base};
   --color-primary-alt: #{$color-primary-alt};
@@ -11,4 +17,5 @@
   --color-secondary-alt: #{$color-secondary-alt};
   --color-accent: #{$color-accent-base};
   --color-text: #{$color-text};
+  --color-dark: #{$color-dark};
 }
