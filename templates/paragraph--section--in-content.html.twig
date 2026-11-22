@@ -49,7 +49,7 @@
 {% block paragraph %}
   <div{{ attributes.addClass(classes) }}>
     {% block content %}
-      {{ content|without('field_hide_title') }}
+      {{ content|without('field_hide_header') }}
     {% endblock %}
   </div>
 {% endblock paragraph %}
