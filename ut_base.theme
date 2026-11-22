@@ -222,3 +222,25 @@ function ut_base_theme_suggestions_input_alter(array &$suggestions, array $varia
     $suggestions[] = 'input__submit__managed_file';
   }
 }
+
+/**
+ * Implements hook_preprocess_HOOK() for paragraphs.
+ *
+ * Adds a paragraph--style--[value] class to a Section paragraph, from its
+ * Style select (field_style), so a theme can style "Primary" and "Secondary"
+ * sections differently: paragraph--style--primary, paragraph--style--secondary.
+ * Like the other paragraph classes it is added in every view mode, and it is
+ * added to the attributes that the paragraph templates print, so it needs no
+ * template of its own. A section with no style gets no class.
+ *
+ * The field and its values ship with the Trend Base recipe; this does not
+ * depend on what the values are, so adding one to the field needs no change
+ * here.
+ */
+function ut_base_preprocess_paragraph(array &$variables): void {
+  $paragraph = $variables['paragraph'] ?? NULL;
+  if (!$paragraph || $paragraph->bundle() !== 'section' || !$paragraph->hasField('field_style') || $paragraph->get('field_style')->isEmpty()) {
+    return;
+  }
+  $variables['attributes']['class'][] = 'paragraph--style--' . \Drupal\Component\Utility\Html::getClass($paragraph->get('field_style')->value);
+}
