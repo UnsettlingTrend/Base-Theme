@@ -1,0 +1,27 @@
+{#
+/**
+ * @file
+ * Theme override for a Section paragraph's Kicker field (field_section_kicker).
+ *
+ * The kicker is the short label above a section's title. It prints as a
+ * paragraph with the site-independent class "ut-kicker", so a theme styles
+ * .ut-kicker and any site using the field gets the same markup. The field name
+ * class is kept as well, like the other field templates here.
+ *
+ * Like the field's other templates, nothing is printed for an empty field:
+ * Drupal does not render a field template for one.
+ *
+ * Available variables: see field.html.twig.
+ *
+ * @see field.html.twig
+ */
+#}
+{%
+  set classes = [
+    'ut-kicker',
+    field_name,
+  ]
+%}
+{% for item in items %}
+  <p{{ attributes.addClass(classes) }}>{{ item.content }}</p>
+{% endfor %}
