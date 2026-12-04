@@ -30,9 +30,12 @@ function ut_base_form_user_login_form_alter(array &$form, \Drupal\Core\Form\Form
   ];
 
   if ($block) {
-    $form['social_auth'] = \Drupal::entityTypeManager()
-      ->getViewBuilder('block')
-      ->view($block);
+    // Build the block directly rather than through ->view(): for a block with
+    // user-varying cache contexts the view builder returns a #lazy_builder
+    // placeholder, and the Form API then adds form properties (#tree,
+    // #parents, ...) to it, which Renderer asserts against (an error wherever
+    // assertions are enabled, e.g. local dev).
+    $form['social_auth'] = \Drupal\block\BlockViewBuilder::lazyBuilder($block->id(), 'full');
     $form['social_auth']['#weight'] = 0;
   }
 
