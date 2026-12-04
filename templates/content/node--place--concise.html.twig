@@ -1,0 +1,21 @@
+{#
+/**
+ * @file
+ * Place, concise view mode.
+ *
+ * Same as node.html.twig without the title heading: the concise view
+ * is embedded in other content, where the address already names the place.
+ *
+ * Available variables: see node.html.twig.
+ */
+#}
+<article{{ attributes }}>
+
+  {{ title_prefix }}
+  {{ title_suffix }}
+
+  <div{{ content_attributes }}>
+    {{ content }}
+  </div>
+
+</article>
