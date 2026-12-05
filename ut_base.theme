@@ -261,3 +261,69 @@ function ut_base_preprocess_paragraph(array &$variables): void {
     );
   }
 }
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter() for menu templates.
+ *
+ * For a signed-in user, the account menu in the navbar renders as an avatar
+ * that opens a dropdown, instead of a row of links. The region comes from the
+ * attribute material_base sets on menu blocks, so the account menu placed
+ * anywhere else keeps its normal template.
+ */
+function ut_base_theme_suggestions_menu_alter(array &$suggestions, array $variables): void {
+  if (($variables['menu_name'] ?? '') === 'account'
+    && ($variables['attributes']['region'] ?? '') === 'navbar'
+    && \Drupal::currentUser()->isAuthenticated()) {
+    $suggestions[] = 'menu__account__navbar__user';
+  }
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for menu--account--navbar--user.html.twig.
+ *
+ * Adds the current user's name and picture. Both are returned as render arrays
+ * carrying the user cache context and the account's cache tags, so one user's
+ * avatar is never served from cache to another.
+ */
+function ut_base_preprocess_menu__account__navbar__user(array &$variables): void {
+  $account = \Drupal::entityTypeManager()
+    ->getStorage('user')
+    ->load(\Drupal::currentUser()->id());
+  $name = (string) $account->getDisplayName();
+
+  $cache = new \Drupal\Core\Cache\CacheableMetadata();
+  $cache->addCacheContexts(['user']);
+  $cache->addCacheableDependency($account);
+
+  $avatar = [
+    '#type' => 'html_tag',
+    '#tag' => 'span',
+    '#value' => mb_strtoupper(mb_substr($name, 0, 1)),
+    '#attributes' => ['class' => ['user-menu__initial'], 'aria-hidden' => 'true'],
+  ];
+
+  $file = $account->hasField('user_picture') ? $account->get('user_picture')->entity : NULL;
+  if ($file instanceof \Drupal\file\FileInterface) {
+    $style = \Drupal\image\Entity\ImageStyle::load('thumbnail');
+    $avatar = [
+      '#theme' => 'image',
+      '#uri' => $style
+        ? $style->buildUrl($file->getFileUri())
+        : \Drupal::service('file_url_generator')->generateString($file->getFileUri()),
+      // Decorative: the button is labelled by the user's name.
+      '#alt' => '',
+      '#attributes' => ['class' => ['user-menu__picture']],
+    ];
+    $cache->addCacheableDependency($file);
+    if ($style) {
+      $cache->addCacheableDependency($style);
+    }
+  }
+
+  $label = ['#plain_text' => $name];
+  $cache->applyTo($avatar);
+  $cache->applyTo($label);
+  $variables['user_avatar'] = $avatar;
+  $variables['user_name'] = $label;
+  $variables['user_label'] = t('Account menu for @name', ['@name' => $name]);
+}

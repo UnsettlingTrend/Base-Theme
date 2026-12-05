@@ -1,0 +1,109 @@
+/*
+ * Signed-in user's avatar dropdown in the navbar
+ * (templates/navigation/menu--account--navbar--user.html.twig). Uses the header
+ * and accent colors, so a subtheme's palette carries through. Text on the
+ * accent uses $color-on-secondary.
+ */
+.user-menu {
+  position: relative;
+  // Undo material_base's boxed styling for <details> (margin, padding, border),
+  // which would pad out the avatar and push the dropdown down.
+  margin: 0 0 0 0.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+.user-menu__toggle {
+  display: block;
+  padding: 2px;
+  border: 2px solid $color-accent-base;
+  border-radius: 50%;
+  cursor: pointer;
+  list-style: none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &:hover,
+  .user-menu[open] > & {
+    box-shadow: 0 0 0 3px rgba($color-accent-base, .4);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-header-menu-font;
+    outline-offset: 3px;
+  }
+}
+
+.user-menu__avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: $color-accent-base;
+  color: $color-on-secondary;
+  font-weight: 700;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.user-menu__picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.user-menu__panel {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 20;
+  min-width: 13rem;
+  max-width: calc(100vw - 32px);
+  background: $color-header-background;
+  color: $color-header-menu-font;
+  overflow: hidden;
+  border: 2px solid $color-accent-base;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(#000, .3);
+  text-align: left;
+}
+
+.user-menu__name {
+  padding: 0.75rem 1rem;
+  background: $color-accent-base;
+  color: $color-on-secondary;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.user-menu__list {
+  margin: 0;
+  padding: 0.25rem 0;
+  list-style: none;
+}
+
+.user-menu__item {
+  margin: 0;
+}
+
+.navbar .user-menu__link {
+  display: block;
+  padding: 0.6rem 1rem;
+  color: $color-header-menu-font;
+  border-left: 4px solid transparent;
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover,
+  &:focus-visible {
+    border-left-color: $color-accent-base;
+    background: rgba($color-accent-base, .22);
+  }
+}

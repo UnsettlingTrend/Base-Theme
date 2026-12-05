@@ -1,0 +1,35 @@
+{#
+/**
+ * @file
+ * Account menu in the navbar for a signed-in user.
+ *
+ * A circular avatar that opens a dropdown holding the user's name and the
+ * account menu's links. Built on <details>, so it opens and closes without
+ * JavaScript; js/user-menu.js adds closing on Escape and outside clicks.
+ *
+ * Available variables:
+ * - items: The account menu items, as in menu.html.twig.
+ * - user_avatar: The user's picture, or their initial when they have none.
+ * - user_name: The user's display name.
+ * - user_label: Accessible label for the avatar button.
+ *
+ * @see ut_base_preprocess_menu__account__navbar__user()
+ */
+#}
+{{ attach_library('ut_base/user_menu') }}
+
+<details class="user-menu">
+  <summary class="user-menu__toggle" aria-label="{{ user_label }}" title="{{ user_label }}">
+    <span class="user-menu__avatar">{{ user_avatar }}</span>
+  </summary>
+  <div class="user-menu__panel">
+    <div class="user-menu__name">{{ user_name }}</div>
+    <ul class="user-menu__list">
+      {% for item in items %}
+        <li{{ item.attributes.addClass('user-menu__item') }}>
+          {{ link(item.title, item.url, { class: ['user-menu__link'] }) }}
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+</details>

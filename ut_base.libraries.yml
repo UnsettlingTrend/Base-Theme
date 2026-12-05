@@ -23,3 +23,13 @@ fonts:
   css:
     component:
       dist/css/fonts.css: { minified: true }
+
+# Behaviour for the signed-in user's avatar dropdown. Its styles are in
+# scss/components/user_menu.scss, compiled into the theme library. Kept out of
+# js/theme.js so subthemes that build their own copy of that still get it.
+user_menu:
+  js:
+    js/user-menu.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
