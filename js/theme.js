@@ -106,6 +106,12 @@
           document.documentElement.style.setProperty('--title-collapse-progress', progress);
           ticking = false;
         };
+        // Where the browser can tie it to the scroll itself (a CSS scroll-driven
+        // animation on <html>, in navigation.scss), the script is not used: it
+        // would run a frame behind the scroll, and override the animation.
+        if (window.CSS && CSS.supports('animation-timeline: scroll()')) {
+          return;
+        }
         updateTitleBar();
         window.addEventListener('scroll', () => {
           // Coalesce rapid scroll events to one update per frame — scroll

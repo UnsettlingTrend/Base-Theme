@@ -10,8 +10,42 @@
  * driving both scroll and the transition at once fights the scroll and
  * makes it feel laggy/rubber-banded.
  */
+/*
+ * Where the browser supports scroll-driven animations, the collapse is a CSS
+ * animation on <html> tied to the scroll position, not a script: the browser
+ * updates it in the same frame as the scroll, where a script runs a frame
+ * behind (and so the title bar, the logo and the menu items beside it
+ * flicker while the page is moving). Registered as a <number>, so it can be
+ * animated, and it inherits, so the title bar and the navbar logo both read
+ * it from <html> as they did when theme.js set it there. Without support,
+ * theme.js sets the same property from the scroll position, as before.
+ */
+@property --title-collapse-progress {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@keyframes ut-title-collapse {
+  from {
+    --title-collapse-progress: 0;
+  }
+
+  to {
+    --title-collapse-progress: 1;
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  html {
+    animation: ut-title-collapse linear both;
+    animation-timeline: scroll(root block);
+    // The same distance as COLLAPSE_DISTANCE in theme.js.
+    animation-range: 0 96px;
+  }
+}
+
 .site-title-bar {
-  --title-collapse-progress: 0;
   container-type: inline-size;
   width: 100%;
   max-width: $lg;
