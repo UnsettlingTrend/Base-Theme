@@ -21,6 +21,14 @@ npm run develop     # watch
 `dist/` is git-ignored; build it per environment. In Lando, `lando build`
 compiles `material_base` and then this theme.
 
+## UnsettlingTrend branding block
+
+`config/optional/block.block.ut_base_unsettlingtrend_branding.yml` places the "UnsettlingTrend
+branding" block in the footer ("This site was built and is maintained by UnsettlingTrend"). The
+block comes from the `ut_utilities_branding` submodule of `unsettlingtrend/ut_utilities`; enable
+that module and the placement is created (it is optional config, so it waits for the module). A
+sub-theme needs its own placement of the same block.
+
 ## Customising
 
 - Palette / type: override the variables in `scss/theme/variables.scss`.

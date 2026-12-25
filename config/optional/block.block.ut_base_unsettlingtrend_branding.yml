@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - ut_utilities_branding
+  theme:
+    - ut_base
+id: ut_base_unsettlingtrend_branding
+theme: ut_base
+region: footer
+weight: 10
+provider: null
+plugin: ut_branding
+settings:
+  id: ut_branding
+  label: 'UnsettlingTrend branding'
+  label_display: '0'
+  provider: ut_utilities_branding
+  message: 'This site was built and is maintained by {link}.'
+  url: 'https://unsettlingtrend.com/'
+visibility: {  }
